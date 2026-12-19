@@ -1,0 +1,19 @@
+version: v2
+name: sovabids
+services:
+- name: web
+  run: python /src/sovabids/front/app/app.py
+  type: web
+  instances: 1
+  cpuCores: 0.1
+  ramMegabytes: 400
+  terminationGracePeriodSeconds: 30
+  port: 5000
+  domains:
+  - name: web-28277-fe3bc104-j6gxk03i.onporter.run
+  - name: www.sovabids.org
+  sleep: false
+build:
+  context: ./
+  method: docker
+  dockerfile: ./dockerfile
